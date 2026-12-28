@@ -9,7 +9,7 @@ pipeline {
         IMAGE_TAG       = "latest"
         FRONTEND_IMAGE  = "bank-frontend"
         AWS_REGION  = "us-east-1"
-        ECR_REGISTRY = "825252491923.dkr.ecr.us-east-1.amazonaws.com"
+        ECR_REGISTRY = "175157388210.dkr.ecr.us-east-1.amazonaws.com"
         BACKEND_FULL = "${ECR_REGISTRY}/${BACKEND_IMAGE}:${IMAGE_TAG}"
         FRONTEND_FULL = "${ECR_REGISTRY}/${FRONTEND_IMAGE}:${IMAGE_TAG}"
 
