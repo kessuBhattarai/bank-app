@@ -18,7 +18,7 @@ pipeline {
     stages {
         stage ('CheckOut from Git') {
             steps {
-                git branch: 'prod', url:'https://github.com/bkrrajmali/bankapp.git'
+                git branch: 'main', url:'https://github.com/kessuBhattarai/bank-app.git'
             }
         }
 
@@ -63,28 +63,30 @@ pipeline {
         }
       }
     }
-   stage (' Sonar Analysis and Quality Gate') {
-    environment {
-        SCANNER_HOME = tool 'sonarscanner'
-    }
-    steps {
-        withSonarQubeEnv('sonarserver') { // Name configured in Jenkins System Config
-                    sh '''
-                      $SCANNER_HOME/bin/sonar-scanner \
-                          -Dsonar.organization=bkrrajmali \
-                          -Dsonar.projectKey=bkrrajmali_novabank \
-                          -Dsonar.projectName=novabank \
-                          -Dsonar.sources=backend/src/main/java,frontend/server.js,frontend/public \
-                          -Dsonar.test=backend/src/test/java \
-                          -Dsonar.java.binaries=backend/target/classes \
-                          -Dsonar.exclusions=**/node_modules/**,**/trivy-*.txt \
-                          -Dsonar.qualitygate.wait=true \
-                          -Dsonar.qualitygate.timeout=60
+   
+        stage('SonarQube Analysis') {
+            environment {
+                SCANNER_HOME = tool 'sonarscanner'
+            }
 
+            steps {
+                withSonarQubeEnv('sonarserver') {
+                    sh '''
+                        $SCANNER_HOME/bin/sonar-scanner \
+                            -Dsonar.organization=kessubhattarai \
+                            -Dsonar.projectKey=kessuBhattarai_bank-app \
+                            -Dsonar.projectName=bank-app \
+                            -Dsonar.sources=backend/src/main/java,frontend/server.js,frontend/public \
+                            -Dsonar.tests=backend/src/test/java \
+                            -Dsonar.java.binaries=backend/target/classes \
+                            -Dsonar.exclusions=**/node_modules/**,**/trivy-*.txt \
+                            -Dsonar.qualitygate.wait=true \
+                            -Dsonar.qualitygate.timeout=60
                     '''
                 }
             }
-       }
+        }
+
         
      stage ('Maven Package') {
             steps {
