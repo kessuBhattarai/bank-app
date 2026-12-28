@@ -149,7 +149,7 @@ pipeline {
      }
      stage ('Kubernetes Deployment') {
         environment {
-            EKS_CLUSTER ="demoeks"
+            EKS_CLUSTER ="bankapp-cluster"
             K8S_NAMESPACE="bank"
         }
         steps {
