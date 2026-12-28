@@ -115,16 +115,26 @@ pipeline {
                 '''
         }
       }
-      stage ('Image scan by Trivy') {
-        steps {
-            echo "trivy scan started"
-            sh '''
-                for IMAGE in ${BACKEND_IMAGE}:${IMAGE_TAG} ${FRONTEND_IMAGE}:${IMAGE_TAG}; do
-                trivy image --no-progress --severity HIGH,CRITICAL --exit-code 0 $IMAGE
-                done
-             '''
-        }
-      }
+     stage('Image scan by Trivy') {
+    steps {
+        echo 'Trivy image scan started'
+
+        sh '''
+            mkdir -p /var/cache/trivy/tmp
+
+            export TMPDIR=/var/cache/trivy/tmp
+
+            for IMAGE in ${BACKEND_IMAGE}:${IMAGE_TAG} ${FRONTEND_IMAGE}:${IMAGE_TAG}; do
+                trivy image \
+                    --cache-dir /var/cache/trivy \
+                    --no-progress \
+                    --severity HIGH,CRITICAL \
+                    --exit-code 0 \
+                    "$IMAGE"
+            done
+        '''
+    }
+}
      stage('AWS login to ECR') {
         steps {
               withCredentials([[ $class: 'AmazonWebServicesCredentialsBinding', credentialsId: 'aws-cred']]){
