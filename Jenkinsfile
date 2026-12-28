@@ -43,6 +43,16 @@ pipeline {
                 }
             }
       } 
+      stage('Check Node Environment') {
+    steps {
+        sh '''
+            node -v
+            npm -v
+            which node
+            which npm
+        '''
+    }
+}
     stage ('Frontend Test') {
             steps {
                 echo "This is Frontend NODEJS  Test Stage"
