@@ -1,0 +1,76 @@
+# ==========================================
+# BACKEND DEPLOYMENT
+# ==========================================
+
+apiVersion: apps/v1
+kind: Deployment
+
+metadata:
+  name: bank-backend
+  namespace: bank
+
+spec:
+  replicas: 2
+
+  selector:
+    matchLabels:
+      app: bank-backend
+
+  template:
+    metadata:
+      labels:
+        app: bank-backend
+
+    spec:
+      containers:
+        - name: bank-backend
+
+          image: 825252491923.dkr.ecr.us-east-1.amazonaws.com/bank-backend:latest
+
+          imagePullPolicy: Always
+
+          ports:
+            - containerPort: 8080
+
+          env:
+            - name: SPRING_DATASOURCE_URL
+              valueFrom:
+                secretKeyRef:
+                  name: bank-db-secret
+                  key: SPRING_DATASOURCE_URL
+
+            - name: SPRING_DATASOURCE_USERNAME
+              valueFrom:
+                secretKeyRef:
+                  name: bank-db-secret
+                  key: SPRING_DATASOURCE_USERNAME
+
+            - name: SPRING_DATASOURCE_PASSWORD
+              valueFrom:
+                secretKeyRef:
+                  name: bank-db-secret
+                  key: SPRING_DATASOURCE_PASSWORD
+
+---
+
+# ==========================================
+# BACKEND SERVICE
+# ==========================================
+
+apiVersion: v1
+kind: Service
+
+metadata:
+  name: bank-backend
+  namespace: bank
+
+spec:
+  type: ClusterIP
+
+  selector:
+    app: bank-backend
+
+  ports:
+    - protocol: TCP
+      port: 8080
+      targetPort: 8080

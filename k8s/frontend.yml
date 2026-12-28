@@ -1,0 +1,57 @@
+# ==========================================
+# FRONTEND DEPLOYMENT
+# ==========================================
+
+apiVersion: apps/v1
+kind: Deployment
+
+metadata:
+  name: bank-frontend
+  namespace: bank
+
+spec:
+  replicas: 2
+
+  selector:
+    matchLabels:
+      app: bank-frontend
+
+  template:
+    metadata:
+      labels:
+        app: bank-frontend
+
+    spec:
+      containers:
+        - name: bank-frontend
+
+          image: 825252491923.dkr.ecr.us-east-1.amazonaws.com/bank-frontend:latest
+
+          imagePullPolicy: Always
+
+          ports:
+            - containerPort: 3000
+
+---
+
+# ==========================================
+# FRONTEND SERVICE
+# ==========================================
+
+apiVersion: v1
+kind: Service
+
+metadata:
+  name: bank-frontend
+  namespace: bank
+
+spec:
+  type: LoadBalancer
+
+  selector:
+    app: bank-frontend
+
+  ports:
+    - protocol: TCP
+      port: 80
+      targetPort: 3000
