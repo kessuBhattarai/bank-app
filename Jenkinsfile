@@ -181,26 +181,29 @@ pipeline {
         '''
         }
     }
-     stage ('Kubernetes Deployment') {
-        environment {
-            EKS_CLUSTER ="demoeks"
-            K8S_NAMESPACE="bank"
-        }
-        steps {
-         withCredentials([[ $class: 'AmazonWebServicesCredentialsBinding', credentialsId: 'aws-cred']]){
-            script {
-                echo "AWS Login to EKS Started" 
-                sh 'aws eks update-kubeconfig --region $AWS_REGION --name $EKS_CLUSTER'
+    
+stage('Kubernetes Deployment') {
+    environment {
+        EKS_CLUSTER = "demoeks"
+        K8S_NAMESPACE = "bank"
+    }
+
+    steps {
+        script {
+            echo "AWS Login to EKS Started"
+
+            sh '''
+                aws eks update-kubeconfig \
+                    --region $AWS_REGION \
+                    --name $EKS_CLUSTER
+
                 echo "Namespace and deployment in progress"
-                sh '''
+
                 kubectl apply -f k8s-simple/ns.yaml
-                kubectl apply -f k8s-simple/secret.yaml
                 kubectl apply -f k8s-simple/backend.yaml
                 kubectl apply -f k8s-simple/frontend.yaml
-                '''
-            }
-         }
-      }
-    }
+            '''
+        }
     }
 }
+
