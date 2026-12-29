@@ -2,18 +2,21 @@
 set -euo pipefail
 
 # ---------- settings (change if needed) ----------
-VPC_NAME="eks-vpc"
+VPC_ID="vpc-00cbaf9fad571d4ba"
 REGION="us-east-1"
+
 DB_ID="novabank-db"
 DB_NAME="bank"
-DB_USER="bank"
-DB_PASS="ncplazwslab272628"
+DB_USER="dbadmin"
+
 DB_CLASS="db.t3.micro"
 DB_STORAGE=20
 PG_MAJOR=16
+
 SG_NAME="novabank-rds-sg"
 SUBNET_GROUP="novabank-db-subnets"
 
+SUBNETS="subnet-02e6febc67a4ea0dd subnet-0c716b84ccd453db0"
 MY_IP=""
 # --------------------------------------------------
 
