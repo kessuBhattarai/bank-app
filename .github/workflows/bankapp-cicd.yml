@@ -144,13 +144,26 @@ jobs:
       - name: Kubernetes Deployment
         run: |
           echo "AWS Login to EKS Started"
-          aws eks update-kubeconfig --region $AWS_REGION --name $EKS_CLUSTER
-          echo "Namespace and deployment in progress"
-          kubectl apply -f k8s-simple/ns.yaml
-          kubectl apply -f k8s-simple/secret.yaml
+
+          aws eks update-kubeconfig \
+            --region $AWS_REGION \
+            --name $EKS_CLUSTER
+
+          echo "Checking existing namespace"
+          kubectl get namespace $K8S_NAMESPACE
+
+          echo "Checking existing database secret"
+          kubectl get secret bank-db-secret -n $K8S_NAMESPACE
+
+          echo "Deploying NovaBank backend and frontend"
           kubectl apply -f k8s-simple/backend.yaml
           kubectl apply -f k8s-simple/frontend.yaml
-          # Same "latest" tag every time, so restart to pull the new images
+
+          echo "Restarting deployments to pull latest images"
           kubectl -n $K8S_NAMESPACE rollout restart deployment/backend deployment/frontend
-          kubectl -n $K8S_NAMESPACE rollout status deployment/backend  --timeout=300s
+
+          echo "Waiting for backend rollout"
+          kubectl -n $K8S_NAMESPACE rollout status deployment/backend --timeout=300s
+
+          echo "Waiting for frontend rollout"
           kubectl -n $K8S_NAMESPACE rollout status deployment/frontend --timeout=180s
