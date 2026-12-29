@@ -157,6 +157,30 @@ pipeline {
             '''
          }
      }
+     stage('Check EKS Authentication') {
+    steps {
+        sh '''
+            echo "Jenkins operating user:"
+            whoami
+
+            echo "AWS identity:"
+            aws sts get-caller-identity
+
+            echo "Kubernetes context:"
+            kubectl config current-context
+
+            echo "Checking EKS token:"
+            aws eks get-token \
+              --cluster-name demoeks \
+              --region us-east-1 \
+              --query 'status.expirationTimestamp' \
+              --output text
+
+            echo "Checking Kubernetes permissions:"
+            kubectl auth can-i get nodes
+        '''
+    }
+}
      stage ('Kubernetes Deployment') {
         environment {
             EKS_CLUSTER ="demoeks"
