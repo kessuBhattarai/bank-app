@@ -5,4 +5,4 @@ metadata:
   name: bank
   labels:
     app: bank-app
-    environment: production
+    environment: main
