@@ -160,10 +160,11 @@ jobs:
           kubectl apply -f k8s-simple/frontend.yaml
 
           echo "Restarting deployments to pull latest images"
-          kubectl -n $K8S_NAMESPACE rollout restart deployment/backend deployment/frontend
+          kubectl -n $K8S_NAMESPACE rollout restart deployment/bank-backend
+          kubectl -n $K8S_NAMESPACE rollout restart deployment/bank-frontend
 
           echo "Waiting for backend rollout"
-          kubectl -n $K8S_NAMESPACE rollout status deployment/backend --timeout=300s
+          kubectl -n $K8S_NAMESPACE rollout status deployment/bank-backend --timeout=300s
 
           echo "Waiting for frontend rollout"
-          kubectl -n $K8S_NAMESPACE rollout status deployment/frontend --timeout=180s
+          kubectl -n $K8S_NAMESPACE rollout status deployment/bank-frontend --timeout=180s
