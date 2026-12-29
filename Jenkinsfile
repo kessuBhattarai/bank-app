@@ -158,7 +158,7 @@ pipeline {
          }
      }
      stage('Check EKS Authentication') {
-    steps {
+        steps {
         sh '''
             echo "Jenkins operating user:"
             whoami
@@ -179,8 +179,8 @@ pipeline {
             echo "Checking Kubernetes permissions:"
             kubectl auth can-i get nodes
         '''
+        }
     }
-}
      stage ('Kubernetes Deployment') {
         environment {
             EKS_CLUSTER ="demoeks"
